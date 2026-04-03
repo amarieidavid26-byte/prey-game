@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="layout">
+        
+        <div id="toolbar">
+            <button class="species-btn" data-brush="grass" style="background:var(--grass)"></button>
+            <button class="species-btn berryBtn" data-brush="berry" style="background:var(--berry)"></button>
+            <button class="species-btn" data-brush="rabbit" style="background:var(--rabbit)"></button>
+            <button class="species-btn" data-brush="fox" style="background:var(--fox);"></button>
+            <button class="species-btn" data-brush="hawk" style="background:var(--hawk);"></button>
+        </div>
+
+        <div id="canvas-wrap">
+            <canvas id="sim-canvas"></canvas>
+        </div>
+
+        <div id="panel">
+
+            <div id="readout">R:0 · F:0 · H:0 · G:0.0k · B:0</div>
+
+            <div id="btn-area">
+
+                <div class="btn-row">
+                    <button class="panel-btn play-btn" id="btn-play">Play</button>
+                    <button class="panel-btn ghost-btn" id="btn-reset">Reset</button>
+                </div>
+
+                <div class="btn-divider"></div>
+
+                <button class="=panel-btn" id="btn-seed-grass">Seed Grass</button>
+                <button class="panel-btn" id="btn-plant-growth">Plant Bushes</button>
+
+                <div class="btn-divider"></div>
+
+                <button class="panel-btn spawnBtn" id="btn-add-rabbits">Add 20 Rabbits</button>
+                <button class="panel-btn spawnBtn" id="btn-add-foxed">Add 5 Foxes</button>
+                <button class="panel-btn spawnBtn" id="btn-add-hawks">Add 3 Hawks</button>
+
+                <div class="btn-divider"></div>
+
+                <button class="panel-btn disease-btn" id="btn-plague">Release Plague</button>
+
+            </div>
+
+            <div id="slider-area">
+                
+                <div class="slider-row">
+                    <div class="slider-label">
+                        <span>Speed</span>
+                        <span class="slider-val" id="val-speed">1</span>
+                    </div>
+                    <input type="range" id="sl-speed" min="1" max="10" value="1">
+                </div>
+
+                <div class="slider-row">
+                    <div class="slider-label">
+                        <span>Rabbit repro</span>
+                        <span class="slider-val" id="val-rabbit-repro">120</span>
+                    </div>
+                    <input type="range" id="sl-rabbit-repro" min="50" max="200" value="120">
+                </div>
+
+                <div class="slider-row">
+                    <div class="slider-label">
+                        <span>Fox Repro</span>
+                        <span class="slider-val" id="val-fox-repro">150</span>
+                    </div>
+                    <input type="range" id="sl-fox-repro" min="80" max="250" value="150">
+                </div>
+
+                <div class="slider-row">
+                    Hawk hunt radius
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <input type="range" id="sl-hawk-radius" min="4" max="15" value="8" style="flex:1; margin: 8px;">
+                        <span class="slider-val" id="val-hawk-radius">8</span>
+                    </div>
+                </div>
+
+                <div class="slider-row">
+                    <div class="slider-label">
+                        <span>Disease duration</span>
+                        <span class="slider-val" id="val-disease">60</span>
+                    </div>
+                    <input type="range" id="sl-disease" min="20" max="200" value="60">
+                </div>
+
+            </div>
+            
+            <div id="graph-wrap">
+                <div id="graph-label">Population</div>
+                <canvas id="graph-canvas"></canvas>
+            </div>
+            
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
